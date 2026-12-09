@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both binders include one. An empty population and a draw count of zero are outside the stated quantified range.",
+      "clause": "domains",
+      "conclusion": "For each permitted pair of sizes, the target asks for the full implication on all pairs of laws sharing Fin N.",
+      "definitions": "Fin N relabels the original N labels with indices from zero through N minus one and indexes both vectors.",
+      "dependencies": "The two size parameters are naturals. Fin N is the label type and Fin n is the type of draw positions.",
+      "hypotheses": "The two positivity guards apply separately to the population size and draw count as required by the opening sentence.",
+      "nonvacuity": "The unique label at N equal to one can have weight one, which already supplies an instance at the smallest sizes.",
+      "quantifiers": "The size N and draw count n vary universally over the positive natural numbers before either vector is chosen.",
+      "scope_and_credit": "Sections 2 and 3 locate the original model. These size and label conventions apply to the five authors’ conjecture in section 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain covers vectors with zero coordinates and concentrated vectors as well as strictly positive distributions.",
+      "clause": "simplex",
+      "conclusion": "The same two normalized weight vectors are passed to the two mass functions that occur in the conclusion.",
+      "definitions": "Convexity.StdSimplex supplies real weights on Fin N with each coordinate nonnegative and with total weight one.",
+      "dependencies": "The weight conditions use Mathlib Convexity.StdSimplex and the associated projection to real coordinates.",
+      "hypotheses": "The draw weight in the word product is taken from the fixed vector, so the law does not vary with the draw index.",
+      "nonvacuity": "A uniform vector exists on any positive number of labels. Concentrating the unit mass at one label also gives a valid vector.",
+      "quantifiers": "After fixing the size and draw count, Lean quantifies independently over both standard simplex vectors.",
+      "scope_and_credit": "Section 2 locates the fixed probability vector. This simplex agrees with the nonnegative coordinates recorded in the dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated label contributes at every corresponding position. Use of a zero-weight label yields a zero product.",
+      "clause": "draw-law",
+      "conclusion": "The product assigns a probability to the entire word, which enters the mass calculation when the occupancy test holds.",
+      "definitions": "A word w is a function from Fin n to Fin N. The factor at index j is the probability of label w j.",
+      "dependencies": "Finite products over Fin n use real weights drawn from the standard simplex by the weights projection.",
+      "hypotheses": "Independent draws with replacement permit repeats and give a product over positions, all using the same probability vector.",
+      "nonvacuity": "Constant histories are allowed. Choosing a label of positive weight yields a constant history of positive probability.",
+      "quantifiers": "The word product represents the probability of each ordered length-n history for every fixed law on the common label type.",
+      "scope_and_credit": "The product law is located in section 2, pages 5–6, and applies to the count of distinct observed labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive draw counts the occupancy lies between one and the smaller of N and n, regardless of zero coordinates.",
+      "clause": "occupancy",
+      "conclusion": "Each history contributes only to the mass at exactly the cardinality of its image, the value of Y_n for that history.",
+      "definitions": "The image of Finset.univ under a word is the set of labels appearing in that word. Its cardinality computes the statistic.",
+      "dependencies": "The Lean expression uses Finset.univ.image and Finset.card over the finite draw-position and label types.",
+      "hypotheses": "With-replacement sampling permits a label to appear at several positions, and the image counts it once.",
+      "nonvacuity": "With one draw every history sees exactly one label, so the statistic is realized already for the smallest draw count.",
+      "quantifiers": "At each positive draw count the statistic assigns a natural-valued occupancy to every ordered history.",
+      "scope_and_credit": "Section 3 on page 7 defines the number of different observed hosts. The frozen wording uses labels for these outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k outside the possible occupancy range, every history fails the cardinality condition and the probability is zero.",
+      "clause": "event-mass",
+      "conclusion": "Summing the probabilities of the disjoint histories with exactly k labels gives the point probability under the fixed vector.",
+      "definitions": "The conditional summand contributes the history product when the image cardinality equals k, and contributes zero otherwise.",
+      "dependencies": "The expression uses the finite function space, finite image and cardinality, and sums of finite products over real weights.",
+      "hypotheses": "Normalization and nonnegativity supply a probability law on histories, whose weights are products by independence.",
+      "nonvacuity": "Any positive-probability history contributes a positive summand at the unique count given by its image cardinality.",
+      "quantifiers": "For each natural count k the sum ranges over every map from the n draw positions to the N labels.",
+      "scope_and_credit": "Sections 2 and 3 supply the sequence law and occupancy statistic whose finite marginal is the frozen point probability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The added empty prefix has both sums zero. There are no positive proper prefixes when N is one, and tied weights are permitted.",
+      "clause": "majorization",
+      "conclusion": "The predicate is oriented with p majorized by q, so p is the more mixed input to the proposed strong dominance.",
+      "definitions": "The comparator decides b ≤ a for a pair a and b, sorting the coordinates in nonincreasing order before taking prefix sums.",
+      "dependencies": "The definition uses List.ofFn, List.mergeSort, List.take and List.sum. Simplex normalization also supplies equal full totals.",
+      "hypotheses": "The premise imposes the upper bound from q on the sorted p prefixes and requires equality of their full coordinate sums.",
+      "nonvacuity": "Taking the two weight vectors equal meets every prefix inequality and the equality of totals in any permitted dimension.",
+      "quantifiers": "The prefix inequalities range over every natural j below N. The definition also imposes equality at the full length N.",
+      "scope_and_credit": "Definition 6.1 on page 21 locates the majorization convention. Corollary 6.1 applies this premise to cumulative probabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vectors satisfy the premise and give equality of masses at every count, hence satisfy the conclusion for every threshold.",
+      "clause": "implication",
+      "conclusion": "The first mass function passed to the strong dominance predicate uses p and the second mass function uses q.",
+      "definitions": "The antecedent uses the sorted-prefix comparison and the conclusion applies StronglyDominates to the two count mass functions.",
+      "dependencies": "The implication combines moreMixed, distinctCountPMF and StronglyDominates using the same population and draw parameters.",
+      "hypotheses": "Both laws are on the same finite labels and use the same positive number of draws. The majorization premise has p on its left.",
+      "nonvacuity": "Both equal vectors and strictly more mixed examples meet the hypothesis, including a two-label uniform law compared with a point mass.",
+      "quantifiers": "For every admissible N, n, p and q the threshold can be chosen after majorization has been assumed.",
+      "scope_and_credit": "The five authors pose the universal conjecture on page 30. The archived TrureTuring declaration addresses its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer count equal to the cutoff belongs to the lower branch. Both branches hold with equality at counts outside the support.",
+      "clause": "threshold",
+      "conclusion": "The mass under p is at most the mass under q on the lower branch and at least the mass under q on the upper branch.",
+      "definitions": "Natural count values are cast to the reals for comparison with c, while both point-mass functions return real values.",
+      "dependencies": "The predicate uses real order and the natural-to-real cast. The finite probability model supplies both input mass functions.",
+      "hypotheses": "The lower branch has k at most c. The upper branch has c strictly less than k, which partitions the possible count values.",
+      "nonvacuity": "Identical mass functions meet the comparison for every real cutoff, even when several consecutive occupancy values carry zero mass.",
+      "quantifiers": "One real cutoff c is chosen before quantifying over the natural count k, so both inequalities use the same c for every k.",
+      "scope_and_credit": "Definition 8.2 spans pages 28 and 30 of arXiv v1. The corresponding published definition is numbered 7.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14d7ee89290b951d822221acdbab27bb352bfa1bd643b9210e4239baa8fe59ed",
+  "repository": "lean4human/L4H-20261209-171827-F01B-ZoroaCouponCollectorStrongDominance",
+  "reviewer_operation": "site-review-0AHTM1yzPwvMgIvVi2VxNU-u-xkt1YO8ANxDR9OquY4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions give the full quantified implication and its parameters. The dossier locates its source clauses in sections 2 and 3, Definition 6.1, and Definition 8.2. The matched clauses cover the fixed draw law, occupancy count and exact mass, both vectors and their majorization, and the cutoff with its two inequalities.",
+  "source_digest": "33882f2f136a1cf96ea6ef584e450be8a6bc6d6d41d680cf71e200a4fb93969b",
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $N,n$, take two probability vectors $p,q$ on the same $N$ labels.",
+      "id": "domains",
+      "lean_fragment": "∀ N : ℕ, ∀ n : ℕ, 0 < N → 0 < n →\n    ∀ p : Convexity.StdSimplex ℝ (Fin N), ∀ q : Convexity.StdSimplex ℝ (Fin N),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each probability vector $r\\in\\{p,q\\}$ has nonnegative entries summing to one, and the same vector is used at each draw.",
+      "id": "simplex",
+      "lean_fragment": "∀ p : Convexity.StdSimplex ℝ (Fin N), ∀ q : Convexity.StdSimplex ℝ (Fin N),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence of labels $(i_1,\\ldots,i_n)$ has probability $\\prod_{t=1}^{n}r_{i_t}$ under $r$.",
+      "id": "draw-law",
+      "lean_fragment": "noncomputable def ZoroaStrongDominance.distinctCountPMF {N : ℕ}\n    (p : Convexity.StdSimplex ℝ (Fin N)) (n k : ℕ) : ℝ :=\n  ∑ w : Fin n → Fin N,\n    if (Finset.univ.image w).card = k then ∏ j : Fin n, p.weights (w j) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $Y_n$ for the number of distinct labels observed in $n$ independent draws with replacement.",
+      "id": "occupancy",
+      "lean_fragment": "noncomputable def ZoroaStrongDominance.distinctCountPMF {N : ℕ}\n    (p : Convexity.StdSimplex ℝ (Fin N)) (n k : ℕ) : ℝ :=\n  ∑ w : Fin n → Fin N,\n    if (Finset.univ.image w).card = k then ∏ j : Fin n, p.weights (w j) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $\\Pr_r(Y_n=k)$ is the sum of these products over the sequences with exactly $k$ distinct labels.",
+      "id": "event-mass",
+      "lean_fragment": "if (Finset.univ.image w).card = k then ∏ j : Fin n, p.weights (w j) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $r^\\downarrow$ denotes the coordinates of $r$ in nonincreasing order, then $p\\prec q$ means $\\sum_{i=1}^{j}p_i^\\downarrow\\le\\sum_{i=1}^{j}q_i^\\downarrow$ for every $1\\le j<N$, with equal full sums.",
+      "id": "majorization",
+      "lean_fragment": "noncomputable def ZoroaStrongDominance.desc {N : ℕ} (x : Fin N → ℝ) : List ℝ :=\n  (List.ofFn x).mergeSort (fun a b => decide (b ≤ a))\n\nnoncomputable def ZoroaStrongDominance.prefixSum (xs : List ℝ) (k : ℕ) : ℝ :=\n  (xs.take k).sum\n\n/-- Majorization with the direction `x ≺ y` of Definition 6.1. -/\ndef ZoroaStrongDominance.moreMixed {N : ℕ} (x y : Fin N → ℝ) : Prop :=\n  (∀ k < N,\n    ZoroaStrongDominance.prefixSum (ZoroaStrongDominance.desc x) k ≤\n      ZoroaStrongDominance.prefixSum (ZoroaStrongDominance.desc y) k) ∧\n  ZoroaStrongDominance.prefixSum (ZoroaStrongDominance.desc x) N =\n    ZoroaStrongDominance.prefixSum (ZoroaStrongDominance.desc y) N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that if $p\\prec q$, then $Y_n$ under $p$ strongly stochastically dominates $Y_n$ under $q$.",
+      "id": "implication",
+      "lean_fragment": "ZoroaStrongDominance.moreMixed (fun i => p.weights i) (fun i => q.weights i) →\n        ZoroaStrongDominance.StronglyDominates\n          (ZoroaStrongDominance.distinctCountPMF p n) (ZoroaStrongDominance.distinctCountPMF q n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Explicitly, there must be a real number $c$ such that for every $k\\in\\mathbb{N}$,\n$$\n\\begin{aligned}\n k\\le c &\\implies \\Pr_p(Y_n=k)\\le \\Pr_q(Y_n=k),\\\\\n k>c &\\implies \\Pr_p(Y_n=k)\\ge \\Pr_q(Y_n=k).\n\\end{aligned}\n$$",
+      "id": "threshold",
+      "lean_fragment": "def ZoroaStrongDominance.StronglyDominates (a b : ℕ → ℝ) : Prop :=\n  ∃ c : ℝ, ∀ k : ℕ,\n    ((k : ℝ) ≤ c → a k ≤ b k) ∧\n    (c < (k : ℝ) → b k ≤ a k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc5d71cf768138e7530fae38d9457c6abfa4ee03",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes precise the finite independent draw law, the count of distinct labels, and the universal implication to be proved or refuted.",
+      "credit": "N. Zoroa, E. Lesigne, M. J. Fernández-Sáez, P. Zoroa and J. Casas pose the conjecture in section 8 of arXiv:1608.00155v1. TrureTuring contributors register a subsequent Lean refutation.",
+      "motivation": "Majorization gives a cumulative comparison of occupancy distributions. The conjecture asks whether it also yields the two point-mass inequalities determined by a single threshold.",
+      "statement": "For every pair of positive integers $N,n$, take two probability vectors $p,q$ on the same $N$ labels. Write $Y_n$ for the number of distinct labels observed in $n$ independent draws with replacement. The conjecture asserts that if $p\\prec q$, then $Y_n$ under $p$ strongly stochastically dominates $Y_n$ under $q$.\n\nExplicitly, there must be a real number $c$ such that for every $k\\in\\mathbb{N}$,\n$$\n\\begin{aligned}\n k\\le c &\\implies \\Pr_p(Y_n=k)\\le \\Pr_q(Y_n=k),\\\\\n k>c &\\implies \\Pr_p(Y_n=k)\\ge \\Pr_q(Y_n=k).\n\\end{aligned}\n$$",
+      "title": "Strong stochastic dominance conjecture for unequal-probability coupon collection"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确了有限独立抽样的乘积概率、不同标签计数和待证或待否证的完整全称蕴含。",
+      "credit": "N. Zoroa、E. Lesigne、M. J. Fernández-Sáez、P. Zoroa 与 J. Casas 在 arXiv:1608.00155v1 第 8 节提出猜想，后续 Lean 否证来自 TrureTuring 贡献者。",
+      "motivation": "主序能推出不同标签计数的累积分布比较。猜想进一步要求同一个实数阈值两侧的逐点概率分别满足指定方向的不等式。",
+      "statement": "任取正整数 $N,n$，以及同一组 $N$ 个标签上的两个概率向量 $p,q$。记 $Y_n$ 为独立、有放回地抽取 $n$ 次后出现的不同标签数。猜想断言，若 $p\\prec q$，则按 $p$ 抽样所得的 $Y_n$ 强随机支配按 $q$ 抽样所得的 $Y_n$。\n\n具体而言，存在实数 $c$，使得对每个 $k\\in\\mathbb{N}$ 都有\n$$\n\\begin{aligned}\n k\\le c &\\implies \\Pr_p(Y_n=k)\\le \\Pr_q(Y_n=k),\\\\\n k>c &\\implies \\Pr_p(Y_n=k)\\ge \\Pr_q(Y_n=k).\n\\end{aligned}\n$$",
+      "title": "非等概率集券问题的强随机支配猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171827-F01B-ZoroaCouponCollectorStrongDominance",
+  "review_scope": {
+    "boundary_cases": "The empty prefix has equal sums zero. Counts off the support have mass zero under both laws. A count equal to the cutoff uses the lower comparison.",
+    "correspondence": {
+      "conclusion": "Some real cutoff makes the p-mass at most the q-mass at every count up to and including the cutoff and at least the q-mass at every count above it.",
+      "correspondence": "Finite histories, their image cardinality, word products, descending prefixes and the real cutoff match the frozen clauses and the dossier statement echo.",
+      "definitions": "Sections 2 and 3 locate the draw law and occupancy variable. Definition 6.1 locates majorization and Definition 8.2 locates strong dominance.",
+      "hypotheses": "Both sizes are positive and both fixed vectors are normalized nonnegative real weights on the same label set. The implication assumes that p is majorized by q.",
+      "reviewer": "site-review-0AHTM1yzPwvMgIvVi2VxNU-u-xkt1YO8ANxDR9OquY4",
+      "scope": "The target addresses the universal point-mass conjecture across finite label sets and positive draw counts, including equal vectors and zero coordinates.",
+      "source_statement": "The frozen README records the conjecture that follows Definition 8.2 in section 8 on page 30 of arXiv:1608.00155v1."
+    },
+    "dependencies": "The target imports Mathlib for the standard simplex, finite products and sums, sorting, and real comparisons. The existing refutation is separate prior credit.",
+    "domains": "Population size, draw count and occupancy values use natural numbers, with positivity required for the first two. Weights and cutoff use real numbers.",
+    "nonvacuity": "Equal probability vectors satisfy the premise for every positive population size, and distinct examples are available when the population has at least two labels.",
+    "preparer": "site-publication-fc5d71cf768138e7530fae38d9457c6abfa4ee03",
+    "reviewer": "site-review-0AHTM1yzPwvMgIvVi2VxNU-u-xkt1YO8ANxDR9OquY4",
+    "source_sha256": "33882f2f136a1cf96ea6ef584e450be8a6bc6d6d41d680cf71e200a4fb93969b",
+    "target_digest": "e5eb59d451b26b85daa3d9c894e35dae03baaa3927b523a5932a666d0a326ccb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "N. Zoroa",
+      "E. Lesigne",
+      "M. J. Fernández-Sáez",
+      "P. Zoroa",
+      "J. Casas"
+    ],
+    "locator": "arXiv:1608.00155v1, §8, unnumbered conjecture on p. 30 following Definition 8.2 (pp. 28 and 30). The draw model and count are in §§2–3 (pp. 5–7), and majorization is Definition 6.1 (p. 21).",
+    "path": "README.md",
+    "prior_credit": "Zoroa, Lesigne, Fernández-Sáez, Zoroa and Casas posed the conjecture. In §8 they report proofs for two or three draws at any population size, and four draws for at most five labels. The TrureTuring contributors formalized a refutation of the universal conjecture using four labels with positive probabilities and five draws in StrongDominanceRefutation.result at the pinned commit.",
+    "revision": "fc5d71cf768138e7530fae38d9457c6abfa4ee03",
+    "sha256": "33882f2f136a1cf96ea6ef584e450be8a6bc6d6d41d680cf71e200a4fb93969b"
+  },
+  "source_digest": "33882f2f136a1cf96ea6ef584e450be8a6bc6d6d41d680cf71e200a4fb93969b",
+  "sources": {
+    "README.md": {
+      "sha256": "33882f2f136a1cf96ea6ef584e450be8a6bc6d6d41d680cf71e200a4fb93969b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The coordinate probabilities sorted in descending order. -/\nnoncomputable def ZoroaStrongDominance.desc {N : ℕ} (x : Fin N → ℝ) : List ℝ :=\n  (List.ofFn x).mergeSort (fun a b => decide (b ≤ a))\n\nnoncomputable def ZoroaStrongDominance.prefixSum (xs : List ℝ) (k : ℕ) : ℝ :=\n  (xs.take k).sum\n\n/-- Majorization with the direction `x ≺ y` of Definition 6.1. -/\ndef ZoroaStrongDominance.moreMixed {N : ℕ} (x y : Fin N → ℝ) : Prop :=\n  (∀ k < N,\n    ZoroaStrongDominance.prefixSum (ZoroaStrongDominance.desc x) k ≤\n      ZoroaStrongDominance.prefixSum (ZoroaStrongDominance.desc y) k) ∧\n  ZoroaStrongDominance.prefixSum (ZoroaStrongDominance.desc x) N =\n    ZoroaStrongDominance.prefixSum (ZoroaStrongDominance.desc y) N\n\n/-- The probability of exactly `k` distinct labels in `n` independent draws. -/\nnoncomputable def ZoroaStrongDominance.distinctCountPMF {N : ℕ}\n    (p : Convexity.StdSimplex ℝ (Fin N)) (n k : ℕ) : ℝ :=\n  ∑ w : Fin n → Fin N,\n    if (Finset.univ.image w).card = k then ∏ j : Fin n, p.weights (w j) else 0\n\n/-- Definition 8.2 for natural-valued random variables. -/\ndef ZoroaStrongDominance.StronglyDominates (a b : ℕ → ℝ) : Prop :=\n  ∃ c : ℝ, ∀ k : ℕ,\n    ((k : ℝ) ≤ c → a k ≤ b k) ∧\n    (c < (k : ℝ) → b k ≤ a k)\n\n/-- The conjecture following Definition 8.2 in arXiv:1608.00155v1, §8, p. 30. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, ∀ n : ℕ, 0 < N → 0 < n →\n    ∀ p : Convexity.StdSimplex ℝ (Fin N), ∀ q : Convexity.StdSimplex ℝ (Fin N),\n      ZoroaStrongDominance.moreMixed (fun i => p.weights i) (fun i => q.weights i) →\n        ZoroaStrongDominance.StronglyDominates\n          (ZoroaStrongDominance.distinctCountPMF p n) (ZoroaStrongDominance.distinctCountPMF q n)\n",
+    "state": "preparing",
+    "target_digest": "e5eb59d451b26b85daa3d9c894e35dae03baaa3927b523a5932a666d0a326ccb"
+  },
+  "target_id": "proposition"
+}
