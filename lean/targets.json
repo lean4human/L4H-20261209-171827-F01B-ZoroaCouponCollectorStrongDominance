@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171827-F01B-ZoroaCouponCollectorStrongDominance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $N,n$, take two probability vectors $p,q$ on the same $N$ labels. Write $Y_n$ for the number of distinct labels observed in $n$ independent draws with replacement. The conjecture asserts that if $p\\prec q$, then $Y_n$ under $p$ strongly stochastically dominates $Y_n$ under $q$.\n\nExplicitly, there must be a real number $c$ such that for every $k\\in\\mathbb{N}$,\n$$\n\\begin{aligned}\n k\\le c &\\implies \\Pr_p(Y_n=k)\\le \\Pr_q(Y_n=k),\\\\\n k>c &\\implies \\Pr_p(Y_n=k)\\ge \\Pr_q(Y_n=k).\n\\end{aligned}\n$$",
+          "title": "Strong stochastic dominance conjecture for unequal-probability coupon collection",
+          "value": "The conjecture asks whether the cumulative-distribution order established by majorization also forces a single threshold separating the two directions of comparison of the probability masses."
+        },
+        "zh": {
+          "statement": "任取正整数 $N,n$，以及同一组 $N$ 个标签上的两个概率向量 $p,q$。记 $Y_n$ 为独立、有放回地抽取 $n$ 次后出现的不同标签数。猜想断言，若 $p\\prec q$，则按 $p$ 抽样所得的 $Y_n$ 强随机支配按 $q$ 抽样所得的 $Y_n$。\n\n具体而言，存在实数 $c$，使得对每个 $k\\in\\mathbb{N}$ 都有\n$$\n\\begin{aligned}\n k\\le c &\\implies \\Pr_p(Y_n=k)\\le \\Pr_q(Y_n=k),\\\\\n k>c &\\implies \\Pr_p(Y_n=k)\\ge \\Pr_q(Y_n=k).\n\\end{aligned}\n$$",
+          "title": "非等概率集券问题的强随机支配猜想",
+          "value": "主序已能推出累积分布函数的比较。这个猜想进一步问，两种分布的逐点概率比较是否必能以一个阈值划分为方向相反的两段。"
+        }
+      },
+      "source": {
+        "authors": [
+          "N. Zoroa",
+          "E. Lesigne",
+          "M. J. Fernández-Sáez",
+          "P. Zoroa",
+          "J. Casas"
+        ],
+        "locator": "arXiv:1608.00155v1, §8, unnumbered conjecture on p. 30 following Definition 8.2 (pp. 28 and 30). The draw model and count are in §§2–3 (pp. 5–7), and majorization is Definition 6.1 (p. 21).",
+        "path": "README.md",
+        "prior_credit": "Zoroa, Lesigne, Fernández-Sáez, Zoroa and Casas posed the conjecture. In §8 they report proofs for two or three draws at any population size, and four draws for at most five labels. The TrureTuring contributors formalized a refutation of the universal conjecture using four labels with positive probabilities and five draws in StrongDominanceRefutation.result at the pinned commit.",
+        "revision": "fc5d71cf768138e7530fae38d9457c6abfa4ee03",
+        "sha256": "33882f2f136a1cf96ea6ef584e450be8a6bc6d6d41d680cf71e200a4fb93969b"
+      },
+      "state": "preparing",
+      "target_digest": "e5eb59d451b26b85daa3d9c894e35dae03baaa3927b523a5932a666d0a326ccb"
+    }
+  }
 }
