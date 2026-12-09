@@ -24,6 +24,30 @@
           "value": "主序已能推出累积分布函数的比较。这个猜想进一步问，两种分布的逐点概率比较是否必能以一个阈值划分为方向相反的两段。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty prefix has equal sums zero. Counts off the support have mass zero under both laws. A count equal to the cutoff uses the lower comparison.",
+        "correspondence": {
+          "conclusion": "Some real cutoff makes the p-mass at most the q-mass at every count up to and including the cutoff and at least the q-mass at every count above it.",
+          "correspondence": "Finite histories, their image cardinality, word products, descending prefixes and the real cutoff match the frozen clauses and the dossier statement echo.",
+          "definitions": "Sections 2 and 3 locate the draw law and occupancy variable. Definition 6.1 locates majorization and Definition 8.2 locates strong dominance.",
+          "hypotheses": "Both sizes are positive and both fixed vectors are normalized nonnegative real weights on the same label set. The implication assumes that p is majorized by q.",
+          "reviewer": "site-review-0AHTM1yzPwvMgIvVi2VxNU-u-xkt1YO8ANxDR9OquY4",
+          "scope": "The target addresses the universal point-mass conjecture across finite label sets and positive draw counts, including equal vectors and zero coordinates.",
+          "source_statement": "The frozen README records the conjecture that follows Definition 8.2 in section 8 on page 30 of arXiv:1608.00155v1."
+        },
+        "dependencies": "The target imports Mathlib for the standard simplex, finite products and sums, sorting, and real comparisons. The existing refutation is separate prior credit.",
+        "domains": "Population size, draw count and occupancy values use natural numbers, with positivity required for the first two. Weights and cutoff use real numbers.",
+        "evidence": {
+          "audit_sha256": "cab63d2348e88ee2c9747c16516e3e462c9ddbfb9bccd0b87dae6e10d1906b2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14d7ee89290b951d822221acdbab27bb352bfa1bd643b9210e4239baa8fe59ed"
+        },
+        "nonvacuity": "Equal probability vectors satisfy the premise for every positive population size, and distinct examples are available when the population has at least two labels.",
+        "preparer": "site-publication-fc5d71cf768138e7530fae38d9457c6abfa4ee03",
+        "reviewer": "site-review-0AHTM1yzPwvMgIvVi2VxNU-u-xkt1YO8ANxDR9OquY4",
+        "source_sha256": "33882f2f136a1cf96ea6ef584e450be8a6bc6d6d41d680cf71e200a4fb93969b",
+        "target_digest": "e5eb59d451b26b85daa3d9c894e35dae03baaa3927b523a5932a666d0a326ccb"
+      },
       "source": {
         "authors": [
           "N. Zoroa",
@@ -38,7 +62,7 @@
         "revision": "fc5d71cf768138e7530fae38d9457c6abfa4ee03",
         "sha256": "33882f2f136a1cf96ea6ef584e450be8a6bc6d6d41d680cf71e200a4fb93969b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e5eb59d451b26b85daa3d9c894e35dae03baaa3927b523a5932a666d0a326ccb"
     }
   }
